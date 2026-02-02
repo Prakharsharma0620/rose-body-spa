@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Body Spa & Makeup Studio | Luxury Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-primary: #e2a9a9;
+            --rose-dark: #b67d7d;
+            --gold: #d4af37;
+            --cream: #fffaf5;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: #333;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-rose-gradient {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--rose-dark);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .active-section {
+            display: block !important;
+        }
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-widest text-rose-800 serif">ROSE</div>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-semibold">
+                <button onclick="showSection('home')" class="nav-link">Home</button>
+                <button onclick="showSection('services')" class="nav-link">Services</button>
+                <button onclick="showSection('legal')" class="nav-link">Policies</button>
+                <button onclick="showSection('contact')" class="nav-link">Contact</button>
+            </div>
+            <button onclick="showSection('contact')" class="bg-rose-400 text-white px-6 py-2 rounded-full hover:bg-rose-500 transition shadow-lg text-sm">BOOK NOW</button>
+        </div>
+    </nav>
+
+    <!-- Content Sections -->
+    <main class="pt-20">
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="section-content active-section animate-fade-in">
+            <!-- Hero -->
+            <div class="relative h-[80vh] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1920&q=80" alt="Spa Background" class="w-full h-full object-cover brightness-75">
+                </div>
+                <div class="relative z-10 text-center text-white px-4">
+                    <h1 class="text-5xl md:text-7xl mb-4 italic">Radiance Restored</h1>
+                    <p class="text-xl md:text-2xl font-light tracking-widest max-w-2xl mx-auto mb-8">Premium Body Spa & Professional Makeup Studio</p>
+                    <button onclick="showSection('services')" class="border-2 border-white px-8 py-3 hover:bg-white hover:text-rose-800 transition duration-300 tracking-widest">EXPLORE LUXURY</button>
+                </div>
+            </div>
+
+            <!-- Intro -->
+            <div class="max-w-4xl mx-auto py-20 px-6 text-center">
+                <h2 class="text-4xl text-rose-800 mb-6">Experience the Bloom</h2>
+                <p class="text-gray-600 leading-relaxed text-lg italic">
+                    Welcome to Rose Body Spa & Makeup Studio, where we blend organic rose-infused therapies with modern makeup artistry. Our sanctuary is designed to rejuvenate your spirit and enhance your natural beauty for life's most precious moments.
+                </p>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="section-content hidden-section py-20 px-6 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl text-center text-rose-800 mb-16 underline decoration-rose-200 underline-offset-8">Our Specialties</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Spa Services -->
+                    <div class="bg-rose-50 p-8 rounded-2xl border border-rose-100 shadow-sm">
+                        <h3 class="text-2xl text-rose-700 mb-6 flex items-center">
+                            <span class="mr-3">🌿</span> The Spa Suite
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex justify-between border-b border-rose-200 pb-2">
+                                <span>Rose Quartz Facial</span>
+                                <span class="font-bold text-rose-800">$85</span>
+                            </li>
+                            <li class="flex justify-between border-b border-rose-200 pb-2">
+                                <span>Aromatherapy Massage (60 min)</span>
+                                <span class="font-bold text-rose-800">$110</span>
+                            </li>
+                            <li class="flex justify-between border-b border-rose-200 pb-2">
+                                <span>Himalayan Salt Scrub</span>
+                                <span class="font-bold text-rose-800">$75</span>
+                            </li>
+                            <li class="flex justify-between border-b border-rose-200 pb-2">
+                                <span>Signature Midnight Rose Wrap</span>
+                                <span class="font-bold text-rose-800">$140</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Makeup Services -->
+                    <div class="bg-stone-50 p-8 rounded-2xl border border-stone-200 shadow-sm">
+                        <h3 class="text-2xl text-stone-700 mb-6 flex items-center">
+                            <span class="mr-3">💄</span> Makeup Studio
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex justify-between border-b border-stone-200 pb-2">
+                                <span>Bridal Glamour (incl. Trial)</span>
+                                <span class="font-bold text-stone-800">$250</span>
+                            </li>
+                            <li class="flex justify-between border-b border-stone-200 pb-2">
+                                <span>Occasion & Party Makeup</span>
+                                <span class="font-bold text-stone-800">$95</span>
+                            </li>
+                            <li class="flex justify-between border-b border-stone-200 pb-2">
+                                <span>Editorial & Photoshoot</span>
+                                <span class="font-bold text-stone-800">$150+</span>
+                            </li>
+                            <li class="flex justify-between border-b border-stone-200 pb-2">
+                                <span>Personal Makeup Lesson</span>
+                                <span class="font-bold text-stone-800">$120</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEGAL SECTION -->
+        <section id="legal" class="section-content hidden-section py-20 px-6">
+            <div class="max-w-4xl mx-auto bg-white p-10 shadow-2xl rounded-xl">
+                <div class="space-y-12">
+                    <!-- Terms & Conditions -->
+                    <div>
+                        <h2 class="text-3xl text-rose-800 mb-4 border-b-2 border-rose-100">Terms & Conditions</h2>
+                        <div class="text-gray-600 text-sm space-y-2">
+                            <p>• By booking with Rose Body Spa, you agree to provide accurate health and allergy information.</p>
+                            <p>• We reserve the right to refuse service to anyone exhibiting inappropriate behavior.</p>
+                            <p>• Prices are subject to change, but confirmed bookings will honor the original price.</p>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Policy -->
+                    <div>
+                        <h2 class="text-3xl text-rose-800 mb-4 border-b-2 border-rose-100">Privacy Policy</h2>
+                        <div class="text-gray-600 text-sm space-y-2">
+                            <p>• We collect your name and contact details solely for booking and service personalization.</p>
+                            <p>• Your personal data is never sold or shared with third-party marketing firms.</p>
+                            <p>• Sensitive health information is stored securely and accessed only by your practitioner.</p>
+                        </div>
+                    </div>
+
+                    <!-- Refund & Cancellation -->
+                    <div class="bg-rose-50 p-6 rounded-lg">
+                        <h2 class="text-3xl text-rose-800 mb-4">Refund & Cancellation</h2>
+                        <div class="text-gray-700 text-sm space-y-3">
+                            <p><strong>Cancellations:</strong> We require a minimum of 24 hours' notice for all appointments.</p>
+                            <p><strong>Late Fees:</strong> Cancellations with less than 24 hours' notice will be charged 50% of the service fee.</p>
+                            <p><strong>Refunds:</strong> No cash refunds are provided for services already rendered. If you are unsatisfied, please contact us within 24 hours for a corrective session.</p>
+                            <p><strong>Deposits:</strong> Bridal bookings require a 30% non-refundable deposit to secure the date.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section-content hidden-section py-20 px-6">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h2 class="text-5xl text-rose-800 italic">Get in Touch</h2>
+                    <p class="text-gray-600">Start your journey to relaxation. Fill out the form or visit us at our city center studio.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center text-rose-700">
+                            <span class="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center mr-4">📍</span>
+                            <span>123 Blossom Lane, Petal District</span>
+                        </div>
+                        <div class="flex items-center text-rose-700">
+                            <span class="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center mr-4">📞</span>
+                            <span>(555) ROSE-GLOW</span>
+                        </div>
+                        <div class="flex items-center text-rose-700">
+                            <span class="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center mr-4">✉️</span>
+                            <span>hello@rosebodyspa.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 shadow-xl rounded-2xl">
+                    <form id="contactForm" onsubmit="handleContact(event)" class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full p-3 border-b-2 border-rose-100 focus:border-rose-400 outline-none" required>
+                        <input type="email" placeholder="Email Address" class="w-full p-3 border-b-2 border-rose-100 focus:border-rose-400 outline-none" required>
+                        <select class="w-full p-3 border-b-2 border-rose-100 focus:border-rose-400 outline-none">
+                            <option>Select Service</option>
+                            <option>Massage Therapy</option>
+                            <option>Facials</option>
+                            <option>Makeup Appointment</option>
+                        </select>
+                        <textarea placeholder="Message" rows="4" class="w-full p-3 border-b-2 border-rose-100 focus:border-rose-400 outline-none"></textarea>
+                        <button type="submit" class="w-full bg-rose-400 text-white py-4 rounded-xl font-bold tracking-widest hover:bg-rose-500 transition">SEND REQUEST</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-rose-900 text-rose-100 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div class="mb-8 md:mb-0">
+                <div class="text-2xl serif font-bold mb-2">ROSE</div>
+                <p class="text-sm text-rose-300">© 2026 Rose Body Spa & Makeup Studio.<br>All Rights Reserved.</p>
+            </div>
+            <div class="flex space-x-6 mb-8 md:mb-0">
+                <a href="#" class="hover:text-white">Instagram</a>
+                <a href="#" class="hover:text-white">Facebook</a>
+                <a href="#" class="hover:text-white">Pinterest</a>
+            </div>
+            <div class="text-xs uppercase tracking-widest">
+                Luxury | Beauty | Wellness
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Modal for Alerts -->
+    <div id="msgBox" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[100] p-4">
+        <div class="bg-white p-8 rounded-2xl max-w-sm w-full text-center shadow-2xl">
+            <div class="text-4xl mb-4">✨</div>
+            <h3 id="msgTitle" class="text-xl font-bold mb-2">Success</h3>
+            <p id="msgText" class="text-gray-600 mb-6">Your message has been received.</p>
+            <button onclick="closeMsg()" class="bg-rose-800 text-white px-8 py-2 rounded-full w-full">Great!</button>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(sec => {
+                sec.classList.add('hidden-section');
+                sec.classList.remove('active-section');
+            });
+
+            // Show current section
+            const target = document.getElementById(sectionId);
+            target.classList.remove('hidden-section');
+            target.classList.add('active-section');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            const box = document.getElementById('msgBox');
+            box.style.display = 'flex';
+            document.getElementById('contactForm').reset();
+        }
+
+        function closeMsg() {
+            document.getElementById('msgBox').style.display = 'none';
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Body Spa & Makeup Studio | Luxury Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-primary: #e2a9a9;
+            --rose-dark: #b67d7d;
+            --gold: #d4af37;
+            --cream: #fffaf5;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: #333;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-rose-gradient {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--rose-dark);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .active-section {
+            display: block !important;
+        }
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-widest text-rose-800 serif">ROSE</div>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-semibold">
+                <button onclick="showSection('home')" class="nav-link">Home</button>
+                <button onclick="showSection('services')" class="nav-link">Services</button>
+                <button onclick="showSection('legal')" class="nav-link">Policies</button>
+                <button onclick="showSection('contact')" class="nav-link">Contact</button>
+            </div>
+            <button onclick="showSection('contact')" class="bg-rose-400 text-white px-6 py-2 rounded-full hover:bg-rose-500 transition shadow-lg text-sm">BOOK NOW</button>
+        </div>
+    </nav>
+
+    <!-- Content Sections -->
+    <main class="pt-20">
+        
+        <!-- HOME SECTION -->
+        <section id="home" class="section-content active-section animate-fade-in">
+            <!-- Hero -->
+            <div class="relative h-[80vh] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1920&q=80" alt="Spa Background" class="w-full h-full object-cover brightness-75">
+                </div>
+                <div class="relative z-10 text-center text-white px-4">
+                    <h1 class="text-5xl md:text-7xl mb-4 italic">Radiance Restored</h1>
+                    <p class="text-xl md:text-2xl font-light tracking-widest max-w-2xl mx-auto mb-8">Premium Body Spa & Professional Makeup Studio</p>
+                    <button onclick="showSection('services')" class="border-2 border-white px-8 py-3 hover:bg-white hover:text-rose-800 transition duration-300 tracking-widest">EXPLORE LUXURY</button>
+                </div>
+            </div>
+
+            <!-- Intro -->
+            <div class="max-w-4xl mx-auto py-20 px-6 text-center">
+                <h2 class="text-4xl text-rose-800 mb-6">Experience the Bloom</h2>
+                <p class="text-gray-600 leading-relaxed text-lg italic">
+                    Welcome to Rose Body Spa & Makeup Studio, where we blend organic rose-infused therapies with modern makeup artistry. Our sanctuary is designed to rejuvenate your spirit and enhance your natural beauty for life's most precious moments.
+                </p>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="section-content hidden-section py-20 px-6 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl text-center text-rose-800 mb-16 underline decoration-rose-200 underline-offset-8">Our Specialties</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Spa Services -->
+                    <div class="bg-rose-50 p-8 rounded-2xl border border-rose-100 shadow-sm">
+                        <h3 class="text-2xl text-rose-700 mb-6 flex items-center">
+                            <span class="mr-3">🌿</span> The Spa Suite
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex justify-between border-b border-rose-200 pb-2">
+                                <span>Rose Quartz Facial</span>
+                                <span class="font-bold text-rose-800">$85</span>
+                            </li>
+                            <li class="flex justify-between border-b border-rose-200 pb-2">
+                                <span>Aromatherapy Massage (60 min)</span>
+                                <span class="font-bold text-rose-800">$110</span>
+                            </li>
+                            <li class="flex justify-between border-b border-rose-200 pb-2">
+                                <span>Himalayan Salt Scrub</span>
+                                <span class="font-bold text-rose-800">$75</span>
+                            </li>
+                            <li class="flex justify-between border-b border-rose-200 pb-2">
+                                <span>Signature Midnight Rose Wrap</span>
+                                <span class="font-bold text-rose-800">$140</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Makeup Services -->
+                    <div class="bg-stone-50 p-8 rounded-2xl border border-stone-200 shadow-sm">
+                        <h3 class="text-2xl text-stone-700 mb-6 flex items-center">
+                            <span class="mr-3">💄</span> Makeup Studio
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex justify-between border-b border-stone-200 pb-2">
+                                <span>Bridal Glamour (incl. Trial)</span>
+                                <span class="font-bold text-stone-800">$250</span>
+                            </li>
+                            <li class="flex justify-between border-b border-stone-200 pb-2">
+                                <span>Occasion & Party Makeup</span>
+                                <span class="font-bold text-stone-800">$95</span>
+                            </li>
+                            <li class="flex justify-between border-b border-stone-200 pb-2">
+                                <span>Editorial & Photoshoot</span>
+                                <span class="font-bold text-stone-800">$150+</span>
+                            </li>
+                            <li class="flex justify-between border-b border-stone-200 pb-2">
+                                <span>Personal Makeup Lesson</span>
+                                <span class="font-bold text-stone-800">$120</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEGAL SECTION -->
+        <section id="legal" class="section-content hidden-section py-20 px-6">
+            <div class="max-w-4xl mx-auto bg-white p-10 shadow-2xl rounded-xl">
+                <div class="space-y-12">
+                    <!-- Terms & Conditions -->
+                    <div>
+                        <h2 class="text-3xl text-rose-800 mb-4 border-b-2 border-rose-100">Terms & Conditions</h2>
+                        <div class="text-gray-600 text-sm space-y-2">
+                            <p>• By booking with Rose Body Spa, you agree to provide accurate health and allergy information.</p>
+                            <p>• We reserve the right to refuse service to anyone exhibiting inappropriate behavior.</p>
+                            <p>• Prices are subject to change, but confirmed bookings will honor the original price.</p>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Policy -->
+                    <div>
+                        <h2 class="text-3xl text-rose-800 mb-4 border-b-2 border-rose-100">Privacy Policy</h2>
+                        <div class="text-gray-600 text-sm space-y-2">
+                            <p>• We collect your name and contact details solely for booking and service personalization.</p>
+                            <p>• Your personal data is never sold or shared with third-party marketing firms.</p>
+                            <p>• Sensitive health information is stored securely and accessed only by your practitioner.</p>
+                        </div>
+                    </div>
+
+                    <!-- Refund & Cancellation -->
+                    <div class="bg-rose-50 p-6 rounded-lg">
+                        <h2 class="text-3xl text-rose-800 mb-4">Refund & Cancellation</h2>
+                        <div class="text-gray-700 text-sm space-y-3">
+                            <p><strong>Cancellations:</strong> We require a minimum of 24 hours' notice for all appointments.</p>
+                            <p><strong>Late Fees:</strong> Cancellations with less than 24 hours' notice will be charged 50% of the service fee.</p>
+                            <p><strong>Refunds:</strong> No cash refunds are provided for services already rendered. If you are unsatisfied, please contact us within 24 hours for a corrective session.</p>
+                            <p><strong>Deposits:</strong> Bridal bookings require a 30% non-refundable deposit to secure the date.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section-content hidden-section py-20 px-6">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h2 class="text-5xl text-rose-800 italic">Get in Touch</h2>
+                    <p class="text-gray-600">Start your journey to relaxation. Fill out the form or visit us at our city center studio.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center text-rose-700">
+                            <span class="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center mr-4">📍</span>
+                            <span>123 Blossom Lane, Petal District</span>
+                        </div>
+                        <div class="flex items-center text-rose-700">
+                            <span class="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center mr-4">📞</span>
+                            <span>(555) ROSE-GLOW</span>
+                        </div>
+                        <div class="flex items-center text-rose-700">
+                            <span class="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center mr-4">✉️</span>
+                            <span>hello@rosebodyspa.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 shadow-xl rounded-2xl">
+                    <form id="contactForm" onsubmit="handleContact(event)" class="space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full p-3 border-b-2 border-rose-100 focus:border-rose-400 outline-none" required>
+                        <input type="email" placeholder="Email Address" class="w-full p-3 border-b-2 border-rose-100 focus:border-rose-400 outline-none" required>
+                        <select class="w-full p-3 border-b-2 border-rose-100 focus:border-rose-400 outline-none">
+                            <option>Select Service</option>
+                            <option>Massage Therapy</option>
+                            <option>Facials</option>
+                            <option>Makeup Appointment</option>
+                        </select>
+                        <textarea placeholder="Message" rows="4" class="w-full p-3 border-b-2 border-rose-100 focus:border-rose-400 outline-none"></textarea>
+                        <button type="submit" class="w-full bg-rose-400 text-white py-4 rounded-xl font-bold tracking-widest hover:bg-rose-500 transition">SEND REQUEST</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-rose-900 text-rose-100 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div class="mb-8 md:mb-0">
+                <div class="text-2xl serif font-bold mb-2">ROSE</div>
+                <p class="text-sm text-rose-300">© 2026 Rose Body Spa & Makeup Studio.<br>All Rights Reserved.</p>
+            </div>
+            <div class="flex space-x-6 mb-8 md:mb-0">
+                <a href="#" class="hover:text-white">Instagram</a>
+                <a href="#" class="hover:text-white">Facebook</a>
+                <a href="#" class="hover:text-white">Pinterest</a>
+            </div>
+            <div class="text-xs uppercase tracking-widest">
+                Luxury | Beauty | Wellness
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Modal for Alerts -->
+    <div id="msgBox" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[100] p-4">
+        <div class="bg-white p-8 rounded-2xl max-w-sm w-full text-center shadow-2xl">
+            <div class="text-4xl mb-4">✨</div>
+            <h3 id="msgTitle" class="text-xl font-bold mb-2">Success</h3>
+            <p id="msgText" class="text-gray-600 mb-6">Your message has been received.</p>
+            <button onclick="closeMsg()" class="bg-rose-800 text-white px-8 py-2 rounded-full w-full">Great!</button>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(sec => {
+                sec.classList.add('hidden-section');
+                sec.classList.remove('active-section');
+            });
+
+            // Show current section
+            const target = document.getElementById(sectionId);
+            target.classList.remove('hidden-section');
+            target.classList.add('active-section');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleContact(e) {
+            e.preventDefault();
+            const box = document.getElementById('msgBox');
+            box.style.display = 'flex';
+            document.getElementById('contactForm').reset();
+        }
+
+        function closeMsg() {
+            document.getElementById('msgBox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
